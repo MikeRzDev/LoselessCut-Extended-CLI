@@ -43,9 +43,45 @@ fi
 
 # Check if LosslessCut is installed
 if [ ! -f "$LOSSLESSCUT_PATH" ]; then
-    echo "Error: LosslessCut not found at $LOSSLESSCUT_PATH"
-    echo "Please install LosslessCut from https://github.com/mifi/lossless-cut"
-    exit 1
+    echo "Warning: LosslessCut not found at default path:"
+    echo "  $LOSSLESSCUT_PATH"
+    echo ""
+    echo "Please provide the full path to your LosslessCut installation."
+    echo "Common locations:"
+    echo "  • macOS: /Applications/LosslessCut.app/Contents/MacOS/LosslessCut"
+    echo "  • Linux: /usr/bin/losslesscut or /opt/LosslessCut/losslesscut"
+    echo "  • Windows: C:\\Program Files\\LosslessCut\\LosslessCut.exe"
+    echo ""
+    echo "If not installed, download from: https://github.com/mifi/lossless-cut"
+    echo ""
+    read -p "Enter LosslessCut path (or press Enter to exit): " CUSTOM_PATH
+
+    # Trim whitespace
+    CUSTOM_PATH=$(echo "$CUSTOM_PATH" | xargs)
+
+    # Check if user provided a path
+    if [ -z "$CUSTOM_PATH" ]; then
+        echo ""
+        echo "Error: A valid LosslessCut path is required to continue."
+        echo "Please install LosslessCut and run this script again."
+        exit 1
+    fi
+
+    # Validate the custom path
+    if [ ! -f "$CUSTOM_PATH" ]; then
+        echo ""
+        echo "Error: LosslessCut not found at provided path:"
+        echo "  $CUSTOM_PATH"
+        echo ""
+        echo "A valid LosslessCut path is required to continue."
+        exit 1
+    fi
+
+    # Use the custom path
+    LOSSLESSCUT_PATH="$CUSTOM_PATH"
+    echo ""
+    echo "✓ LosslessCut found at: $LOSSLESSCUT_PATH"
+    echo ""
 fi
 
 # Get absolute path of input video
