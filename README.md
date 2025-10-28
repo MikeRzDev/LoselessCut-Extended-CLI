@@ -16,7 +16,16 @@ A bash script that automates video cutting at multiple time intervals using [Los
 
 ## Prerequisites
 
-- **LosslessCut**: Download and install from [https://github.com/mifi/lossless-cut](https://github.com/mifi/lossless-cut)
+### Required
+
+- **LosslessCut** (REQUIRED): This script is a wrapper around LosslessCut and cannot function without it.
+  - Download: [https://github.com/mifi/lossless-cut](https://github.com/mifi/lossless-cut)
+  - GitHub: [mifi/lossless-cut](https://github.com/mifi/lossless-cut)
+  - Available for macOS, Windows, and Linux
+  - Install it before running this script
+
+### Additional Requirements
+
 - **ffprobe**: Required for video duration detection (usually comes with ffmpeg)
 - **bash**: Unix shell (pre-installed on macOS/Linux)
 - **bc**: Basic calculator for time calculations (pre-installed on most systems)
@@ -182,3 +191,8 @@ Issues and pull requests are welcome!
 ## Credits
 
 This script automates the workflow for [LosslessCut](https://github.com/mifi/lossless-cut) by Mikael Finstad.
+
+**LosslessCut** is the core tool that performs all video cutting operations. This bash script simply provides a convenient command-line interface to generate LosslessCut project files with multiple segments. All credit for the actual video processing goes to the LosslessCut project.
+
+- LosslessCut GitHub: [https://github.com/mifi/lossless-cut](https://github.com/mifi/lossless-cut)
+- LosslessCut is required for this script to function
