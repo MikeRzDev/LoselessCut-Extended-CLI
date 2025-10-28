@@ -1,4 +1,4 @@
-# Video Multi-Interval Cutter
+# LosslessCut Extended CLI
 
 A bash script that automates video cutting at multiple time intervals using [LosslessCut](https://github.com/mifi/lossless-cut). This tool creates a LosslessCut project file with your specified segments, allowing you to quickly cut videos without re-encoding.
 
